@@ -41,6 +41,10 @@ namespace Oxide.Plugins
             if (ch47.ShouldLand())
                 return;
 
+            // Ignore airfield call chinook terminals.
+            if (AirfieldCallChinookTerminal.isActive && AirfieldCallChinookTerminal.selectedChinookDropZone != null)
+                return;
+
             var brain = ch47.GetComponent<CH47AIBrain>();
             if (brain == null)
                 return;
